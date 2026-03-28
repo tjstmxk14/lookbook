@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOE LOOKBOOK</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand-block">
+            <div class="brand">SHOE LOOKBOOK</div>
+        </div>
+        <div class="status-bar">
+            <div class="status-chip">MODE <span>MODULAR</span></div>
+            <div class="status-chip">STATUS <span id="system-status">READY</span></div>
+        </div>
+    </header>
+
+    <section class="hud-strip">
+        <div class="hud-card">
+            <span class="hud-label">MODULE</span>
+            <strong id="active-module-name">SHOES</strong>
+        </div>
+        <div class="hud-card">
+            <span class="hud-label">SELECTED</span>
+            <strong id="active-selection-label">CUSTOM</strong>
+        </div>
+        <div class="hud-card">
+            <span class="hud-label">VISIBLE</span>
+            <strong id="visible-item-count">0</strong>
+        </div>
+        <div class="hud-card">
+            <span class="hud-label">SOURCE</span>
+            <strong id="active-source-label">MANUAL</strong>
+        </div>
+    </section>
+
+    <main>
+        <div class="panel nav-panel">
+            <div class="panel-header">MODULES</div>
+            <ul class="nav-list" id="nav-list"></ul>
+        </div>
+
+        <div class="panel workspace-panel">
+            <div class="panel-header panel-header-split">
+                <span id="workspace-title">TARGET SHOES</span>
+                <span class="panel-micro" id="workspace-preview">SELECT OR TYPE</span>
+            </div>
+
+            <div class="workspace">
+                <div class="workspace-controls">
+                    <div class="season-controls" id="outfit-season-controls"></div>
+                    <div class="reference-quick-actions" id="reference-quick-actions"></div>
+                    <div class="outfit-inspector" id="outfit-inspector"></div>
+                </div>
+
+                <div class="chip-container" id="chip-container"></div>
+
+                <div class="editor-container">
+                    <div class="editor-toolbar">
+                        <span id="editor-label">EDITING: SHOES</span>
+                        <span id="editor-mode">LIVE</span>
+                    </div>
+                    <textarea id="smart-editor" class="smart-editor" placeholder="Select or type"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel output-panel">
+            <div class="panel-header">OUTPUT</div>
+
+            <div class="output-container">
+                <div class="lock-status">
+                    <div class="lock-icon"></div>
+                    <span>LOCK ACTIVE</span>
+                </div>
+
+                <details class="json-io-panel">
+                    <summary>IMPORT</summary>
+                    <textarea id="final-json" placeholder="Paste bundle JSON or prompt"></textarea>
+                    <div class="json-action-bar">
+                        <button class="btn-secondary" id="import-json-btn" type="button">IMPORT</button>
+                        <button class="btn-secondary" id="copy-json-btn" type="button">COPY JSON</button>
+                    </div>
+                </details>
+
+                <section class="summary-section">
+                    <div class="section-head">
+                        <span>SUMMARY</span>
+                    </div>
+                    <div class="summary-view" id="selection-summary"></div>
+                </section>
+
+                <section class="prompt-section">
+                    <div class="section-head">
+                        <span>PROMPT</span>
+                    </div>
+                    <textarea id="final-prompt" readonly placeholder="Prompt"></textarea>
+                </section>
+
+                <div class="action-bar">
+                    <button class="btn-secondary" id="reset-default-btn" type="button">RESET</button>
+                    <button class="btn-primary" id="copy-prompt-btn" type="button">COPY PROMPT</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="database.js"></script>
+    <script src="bundled_presets.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

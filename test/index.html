@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOE LOOKBOOK V26 PROMPT REVERSE + ENV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <span>PROMPT</span>ENGINE
+            <span class="version">V26 REVERSE+ENV</span>
+        </div>
+        <div class="status-bar">
+            <div>MODE: <span style="color:#4dabf7">MODULAR</span></div>
+            <div>STATUS: <span id="system-status" style="color:#40c057">READY</span></div>
+        </div>
+    </header>
+
+    <main>
+        <div class="panel">
+            <div class="panel-header">MODULES</div>
+            <ul class="nav-list" id="nav-list"></ul>
+            <div class="side-info">
+                <div class="side-info-title">SYNC</div>
+                <div class="side-info-text">중간 패널에서 모듈을 고르면 오른쪽에는 한글 요약과 영어 프롬프트가 동시에 갱신됩니다. 상단 접힘 패널은 번들 JSON과 EN 프롬프트 역복원 입력을 모두 지원합니다.</div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header" id="workspace-title">TARGET SHOES</div>
+            <div class="workspace">
+                <div class="workspace-controls">
+                    <div class="season-controls" id="outfit-season-controls"></div>
+                    <div class="reference-quick-actions" id="reference-quick-actions"></div>
+                    <div class="outfit-inspector" id="outfit-inspector"></div>
+                </div>
+                <div class="chip-container" id="chip-container"></div>
+                <div class="editor-container">
+                    <div class="editor-toolbar">
+                        <span id="editor-label">EDITING: SHOES</span>
+                        <span style="opacity:0.5">TXT MODE</span>
+                    </div>
+                    <textarea id="smart-editor" class="smart-editor" placeholder="Select an option or type here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel output-panel">
+            <div class="panel-header">SUMMARY + PROMPT</div>
+            <div class="output-container">
+                <div class="lock-status">
+                    <div class="lock-icon"></div>
+                    FOOTWEAR REFERENCE LOCK ACTIVE
+                </div>
+
+                <div class="bundle-reference" id="bundle-reference">
+                    <div class="bundle-reference-header">
+                        <div class="bundle-reference-title">ZIP PRESET REFERENCES</div>
+                        <div class="bundle-reference-status" id="bundle-reference-status">LINKED</div>
+                    </div>
+                    <div class="bundle-reference-text" id="bundle-reference-text">ZIP 안에 포함된 프리셋을 앱이 직접 참조합니다.</div>
+                    <div class="bundle-reference-actions" id="bundle-reference-actions"></div>
+                </div>
+
+                <details class="json-io-panel">
+                    <summary>번들 JSON / EN 프롬프트 가져오기</summary>
+                    <textarea id="final-json" placeholder="번들 JSON 또는 이 앱이 만든 EN 프롬프트를 붙여넣으면 모듈 선택 상태를 역복원합니다."></textarea>
+                    <div class="json-action-bar">
+                        <button class="btn-secondary" id="import-json-btn" type="button">IMPORT INPUT</button>
+                        <button class="btn-secondary" id="copy-json-btn" type="button">COPY BUNDLE</button>
+                    </div>
+                </details>
+
+                <section class="summary-section">
+                    <div class="section-head">
+                        <span>선택 요약</span>
+                        <span class="section-sub">사용자가 지금 고른 조합</span>
+                    </div>
+                    <div class="summary-view" id="selection-summary"></div>
+                </section>
+
+                <section class="prompt-section">
+                    <div class="section-head">
+                        <span>EN Prompt</span>
+                        <span class="section-sub">복사 시 영어 프롬프트만 전달</span>
+                    </div>
+                    <textarea id="final-prompt" readonly placeholder="English prompt will appear here."></textarea>
+                </section>
+
+                <div class="action-bar">
+                    <button class="btn-secondary" id="reset-default-btn" type="button">RESET</button>
+                    <button class="btn-primary" id="copy-prompt-btn" type="button">COPY PROMPT</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="database.js"></script>
+    <script src="bundled_presets.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
